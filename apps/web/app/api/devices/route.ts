@@ -3,6 +3,7 @@ import { ok, fail, readJson } from '@/lib/api-helpers';
 
 export async function GET() {
   const { data, error } = await supabaseServer
+    .schema('signage_migration')
     .from('devices')
     .select('*')
     .order('created_at', { ascending: false });
@@ -18,6 +19,7 @@ export async function POST(req: Request) {
   }
 
   const { data, error } = await supabaseServer
+    .schema('signage_migration')
     .from('devices')
     .insert({
       nama: body.nama.trim(),

@@ -7,6 +7,7 @@ type Params = { params: Promise<{ id: string }> };
 export async function GET(_req: Request, { params }: Params) {
   const { id } = await params;
   const { data, error } = await supabaseServer
+    .schema('signage_migration')
     .from('devices')
     .select('*')
     .eq('id', id)
@@ -18,11 +19,11 @@ export async function GET(_req: Request, { params }: Params) {
 
 export async function PATCH(req: Request, { params }: Params) {
   const { id } = await params;
-    const body = await readJson<{
+  const body = await readJson<{
     nama?: string;
     lokasi?: string;
     content_id?: string | null;
-    }>(req);
+  }>(req);
   if (!body) return fail('body tidak valid');
 
   const patch: Record<string, unknown> = {};
@@ -34,15 +35,16 @@ export async function PATCH(req: Request, { params }: Params) {
     patch.lokasi = body.lokasi?.trim() || null;
   }
 
-    if (body.content_id !== undefined) {
-        patch.content_id = body.content_id; // null untuk clear
-    }
+  if (body.content_id !== undefined) {
+    patch.content_id = body.content_id; // null untuk clear
+  }
 
   if (Object.keys(patch).length === 0) {
     return fail('tidak ada field yang diupdate');
   }
 
   const { data, error } = await supabaseServer
+    .schema('signage_migration')
     .from('devices')
     .update(patch)
     .eq('id', id)
@@ -69,6 +71,7 @@ export async function PATCH(req: Request, { params }: Params) {
 export async function DELETE(_req: Request, { params }: Params) {
   const { id } = await params;
   const { error } = await supabaseServer
+    .schema('signage_migration')
     .from('devices')
     .delete()
     .eq('id', id);

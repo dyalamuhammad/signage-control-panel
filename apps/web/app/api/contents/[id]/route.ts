@@ -7,6 +7,7 @@ const VALID_TIPE = ['image', 'video', 'text', 'url'] as const;
 export async function GET(_req: Request, { params }: Params) {
   const { id } = await params;
   const { data, error } = await supabaseServer
+    .schema('signage_migration')
     .from('contents')
     .select('*')
     .eq('id', id)
@@ -46,6 +47,7 @@ export async function PATCH(req: Request, { params }: Params) {
   }
 
   const { data, error } = await supabaseServer
+    .schema('signage_migration')
     .from('contents')
     .update(patch)
     .eq('id', id)
@@ -58,10 +60,7 @@ export async function PATCH(req: Request, { params }: Params) {
 
 export async function DELETE(_req: Request, { params }: Params) {
   const { id } = await params;
-  const { error } = await supabaseServer
-    .from('contents')
-    .delete()
-    .eq('id', id);
+  const { error } = await supabaseServer.from('contents').delete().eq('id', id);
 
   if (error) return fail(error.message, 500);
   return ok({ ok: true });

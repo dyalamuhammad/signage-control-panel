@@ -5,6 +5,7 @@ const VALID_TIPE = ['image', 'video', 'text', 'url'] as const;
 
 export async function GET() {
   const { data, error } = await supabaseServer
+    .schema('signage_migration')
     .from('contents')
     .select('*')
     .order('created_at', { ascending: false });
@@ -28,6 +29,7 @@ export async function POST(req: Request) {
   if (!body.payload?.trim()) return fail('payload wajib diisi');
 
   const { data, error } = await supabaseServer
+    .schema('signage_migration')
     .from('contents')
     .insert({
       judul: body.judul.trim(),
