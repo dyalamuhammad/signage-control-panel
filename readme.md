@@ -2,28 +2,22 @@
 
 Aplikasi signage digital dengan dashboard admin dan device client real-time.
 
-## Live Demo
-
-- Dashboard: https://signage-control-panel-fawn.vercel.app
-- Login: `admin` / `admin123`
-- Device client: `https://signage-control-panel-fawn.vercel.app/device/<device-id>`
-
 ## Screenshots
 
 ### Desktop
 
-| Overview | Devices |
-|---|---|
+| Overview                                           | Devices                                          |
+| -------------------------------------------------- | ------------------------------------------------ |
 | ![Overview](docs/screenshots/desktop-overview.png) | ![Devices](docs/screenshots/desktop-devices.png) |
 
-| Contents | Device Client |
-|---|---|
+| Contents                                           | Device Client                                                |
+| -------------------------------------------------- | ------------------------------------------------------------ |
 | ![Contents](docs/screenshots/desktop-contents.png) | ![Device Client](docs/screenshots/desktop-device-client.png) |
 
 ### Mobile (Responsive)
 
-| Overview | Devices | Sidebar Menu |
-|---|---|---|
+| Overview                                                 | Devices                                                | Sidebar Menu                                     |
+| -------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------ |
 | ![Mobile Overview](docs/screenshots/mobile-overview.png) | ![Mobile Devices](docs/screenshots/mobile-devices.png) | ![Mobile Menu](docs/screenshots/mobile-menu.png) |
 
 > Dashboard fully responsive — sidebar berubah menjadi hamburger drawer di mobile.
@@ -32,14 +26,14 @@ Aplikasi signage digital dengan dashboard admin dan device client real-time.
 
 ## Tech Stack
 
-| Layer | Teknologi |
-|---|---|
-| Frontend | Next.js 15 (App Router), Tailwind, shadcn/ui |
-| Auth | JWT (jose, httpOnly cookie, Edge-compatible) |
-| Database | Supabase Postgres |
-| Storage | Supabase Storage |
-| Real-time | WebSocket (`ws`) — server terpisah |
-| Deploy | Vercel (web) + Render (WS server) |
+| Layer     | Teknologi                                    |
+| --------- | -------------------------------------------- |
+| Frontend  | Next.js 15 (App Router), Tailwind, shadcn/ui |
+| Auth      | JWT (jose, httpOnly cookie, Edge-compatible) |
+| Database  | Supabase Postgres                            |
+| Storage   | Supabase Storage                             |
+| Real-time | WebSocket (`ws`) — server terpisah           |
+| Deploy    | Vercel (web) + Render (WS server)            |
 
 ## Arsitektur
 
@@ -145,5 +139,6 @@ Admin PATCH /api/devices/:id
 → device client setContent(payload)
 
 Env tambahan:
+
 - `apps/web`: `WS_PUSH_URL`, `WS_PUSH_SECRET`
 - `apps/ws-server`: `PUSH_SECRET` (harus sama dengan `WS_PUSH_SECRET`)
