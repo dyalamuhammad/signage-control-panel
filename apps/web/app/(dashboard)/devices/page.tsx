@@ -122,7 +122,9 @@ export default function DevicesPage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    onClick={() => window.open(`/device/${d.id}`, '_blank')}
+                    onClick={() => {
+                      window.open(`/device/${d.id}`, '_blank', 'noopener,noreferrer');
+                    }}
                     className="flex-1"
                   >
                     Buka Client
